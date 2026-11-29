@@ -24,7 +24,7 @@ def patch_versions_toml() -> bool:
     if "car-app" not in content and "carApp" not in content:
         content = re.sub(
             r"(\[versions\]\s*\n)",
-            '\1car-app = "1.4.0"\n',
+            '\\1car-app = "1.4.0"\n',
             content,
             count=1,
         )
@@ -37,7 +37,7 @@ def patch_versions_toml() -> bool:
         )
         content = re.sub(
             r"(\[libraries\]\s*\n)",
-            "\1" + car_libs,
+            "\\1" + car_libs,
             content,
             count=1,
         )
@@ -75,7 +75,7 @@ def patch_app_build_gradle(use_catalog: bool):
 
     updated, count = re.subn(
         r"(dependencies\s*\{)",
-        "\1" + dep_block,
+        "\\1" + dep_block,
         content,
         count=1,
     )
@@ -95,7 +95,7 @@ def patch_android_manifest():
 
     perm_tag = '    <uses-permission android:name="androidx.car.app.ACCESS_SURFACE" />\n'
     if "androidx.car.app.ACCESS_SURFACE" not in content:
-        content = re.sub(r"(<application\b)", perm_tag + "\1", content, count=1)
+        content = re.sub(r"(<application\b)", perm_tag + "\\1", content, count=1)
         changed = True
 
     # Ensure MainActivity is resizeable so it adapts cleanly to car screen dimensions

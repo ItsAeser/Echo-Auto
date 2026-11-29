@@ -64,7 +64,8 @@
     </queries>
 
 
-    <application
+        <uses-permission android:name="androidx.car.app.ACCESS_SURFACE" />
+<application
         android:name=".App"
         android:allowBackup="true"
         android:appCategory="audio"
@@ -94,6 +95,7 @@
 
         <activity
             android:name=".MainActivity"
+            android:resizeableActivity="true"
             android:exported="true"
             android:launchMode="singleTask"
             android:theme="@style/Theme.echomusic"
@@ -788,6 +790,16 @@
             </intent-filter>
         </service>
 
+    
+        <service
+            android:name="com.music.echo.car.EchoCarAppService"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="androidx.car.app.CarAppService" />
+                <category android:name="androidx.car.app.category.NAVIGATION" />
+            </intent-filter>
+        </service>
     </application>
 
 </manifest>
