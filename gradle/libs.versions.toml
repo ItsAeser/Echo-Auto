@@ -1,4 +1,4 @@
-[versions]
+car-app = "1.4.0"
 retrofit = "3.0.0"
 haze = "1.0.2"
 androidGradlePlugin = "9.0.0"
@@ -50,7 +50,8 @@ playServicesLocation = "21.4.0"
 coroutinesTest = "1.11.0"
 robolectric = "4.14.1"
 
-[libraries]
+androidx-car-app = { group = "androidx.car.app", name = "app", version.ref = "car-app" }
+androidx-car-app-projected = { group = "androidx.car.app", name = "app-projected", version.ref = "car-app" }
 retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
 retrofit-gson = { module = "com.squareup.retrofit2:converter-gson", version.ref = "retrofit" }
 haze = { module = "dev.chrisbanes.haze:haze", version.ref = "haze" }

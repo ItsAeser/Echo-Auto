@@ -245,7 +245,10 @@ tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach 
   }
 }
 
-dependencies {
+
+    implementation(libs.androidx.car.app)
+    implementation(libs.androidx.car.app.projected)
+
   implementation("nl.dionsegijn:konfetti-compose:2.0.4")
 
   implementation(project(":core"))
